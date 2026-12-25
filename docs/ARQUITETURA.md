@@ -4,20 +4,41 @@ Este documento descreve como os dados, o cache, a engine de horários e a render
 
 ## Visão Geral
 
+Diagrama exportado em [diagramas/arquitetura.png](diagramas/arquitetura.png).
+
 ```mermaid
 flowchart LR
-    User["Celular / PC (React + Canvas 60fps + Rust/WASM)"]
-    LS["Browser localStorage (LRU 12 tiles)"]
-    Edge["Cloudflare Edge Cache (caches.default + _headers)"]
+    Web["Web PWA (React + Canvas 60fps + Rust/WASM)"]
+    Android["Android Nativo (Kotlin Compose + MapLibre + Rust JNI)"]
+    LS["Navegador localStorage (LRU 12 tiles)"]
+    Edge["Cloudflare Edge Cache (caches.default + _headers OWASP)"]
     Worker["Cloudflare Worker (worker/index.ts + functions/api/*)"]
-    D1["Cloudflare D1 SQLite (22k comuns + índice tile)"]
+    D1["Cloudflare D1 SQLite (índice espacial tile + dataset_meta)"]
     Tiles["Esri ArcGIS Map Tiles (CDN)"]
 
-    User --> LS
-    User --> Tiles
-    User --> Edge
+    Web --> LS
+    Web --> Tiles
+    Web --> Edge
+    Android --> Edge
     Edge -- "Cache MISS" --> Worker
     Worker --> D1
+```
+
+## Fluxo de Carregamento Espacial e Renderização
+
+Diagrama exportado em [diagramas/fluxo-carregamento.png](diagramas/fluxo-carregamento.png).
+
+```mermaid
+flowchart LR
+    Input["Abertura, busca, pan ou zoom"] --> Zoom{"Nível de zoom"}
+    Zoom -- "zoom ≤ 8 (Brasil/Estados)" --> Clusters["GET /api/churches/clusters"]
+    Clusters --> Seals["Selos numéricos compactos (Proposta A1)"]
+    Zoom -- "zoom ≥ 9 (Cidades/Bairros)" --> Grid["Grade espacial 0,5° × 0,5° (3×3 inicial + buffer direcional)"]
+    Grid --> Cache{"localStorage LRU"}
+    Cache -- "HIT (0 ms)" --> Engine["Rust/WASM (horários, urgência e busca sem acento)"]
+    Cache -- "MISS" --> ApiTiles["GET /api/churches/tiles (Edge 24h → D1)"]
+    ApiTiles --> Engine
+    Engine --> Canvas["Canvas HiDPI 60fps (B1+B3 em áreas densas / gotas ao aproximar)"]
 ```
 
 ## 1. Grade Espacial (`0.5° × 0.5°`) e Cache em 3 Camadas
