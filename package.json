@@ -1,0 +1,35 @@
+{
+  "name": "ccb-relatorio-mapa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Mapa interativo e ultraleve de Casas de Oração e horários de culto da CCB no Brasil (React + Rust/WASM + Cloudflare D1 + Android Nativo)",
+  "scripts": {
+    "dev": "vite",
+    "build:wasm": "cargo build --manifest-path rust/Cargo.toml --release -p ccb-wasm --target wasm32-unknown-unknown && cp rust/target/wasm32-unknown-unknown/release/ccb_wasm.wasm src/modules/church-map/wasm/ccb_core.wasm",
+    "build:rust-android": "cd rust && cargo build --release -p ccb-android --target aarch64-linux-android && cargo build --release -p ccb-android --target armv7-linux-androideabi && cp target/aarch64-linux-android/release/libccb_core.so ../android-native/app/src/main/jniLibs/arm64-v8a/ && cp target/armv7-linux-androideabi/release/libccb_core.so ../android-native/app/src/main/jniLibs/armeabi-v7a/",
+    "build:server": "cargo build --manifest-path rust/Cargo.toml --release -p ccb-server",
+    "test:rust": "cargo test --manifest-path rust/Cargo.toml -p ccb-core",
+    "server": "rust/target/release/ccb-server",
+    "server:node": "node server/index.mjs",
+    "seed:d1": "node cloudflare/generate-seed-sql.mjs",
+    "deploy:cf": "npm run build && npx wrangler deploy",
+    "build": "tsc -b && vite build",
+    "start": "npm run build && npm run server",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.16",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.6"
+  }
+}

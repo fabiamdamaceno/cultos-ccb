@@ -1,0 +1,7 @@
+[package]
+name = "ccb-core"
+version = "0.1.0"
+edition = "2021"
+description = "Motor central de horários, distância Haversine, busca sem acento e deduplicação espacial para o CCB Mapa Cultos"
+
+[dependencies]

@@ -1,0 +1,19 @@
+# Copie este arquivo para `wrangler.toml` e preencha o `database_id` do seu banco Cloudflare D1.
+# Para criar o banco na sua conta Cloudflare:
+#   npx wrangler d1 create cultos-ccb-db
+#   npx wrangler d1 execute cultos-ccb-db --remote --file=cloudflare/schema.sql
+
+name = "mapa"
+main = "worker/index.ts"
+compatibility_date = "2025-03-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cultos-ccb-db"
+database_id = "SEU_DATABASE_ID_AQUI"

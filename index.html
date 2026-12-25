@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Zoom nativo liberado (WCAG 1.4.4) para leitores com baixa visão -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#D4D9E2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Cultos CCB · Mapa de Cultos no Brasil</title>
+    <meta
+      name="description"
+      content="Encontre Casas de Oração da Congregação Cristã no Brasil próximas de você no mapa, com dias e horários de culto em todos os 27 estados."
+    />
+    <!-- Prévia limpa para compartilhamento no WhatsApp e redes sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Cultos CCB · Mapa de Cultos" />
+    <meta
+      property="og:description"
+      content="Veja no mapa as Casas de Oração da CCB com culto hoje, escolha os dias da semana e trace a rota no GPS."
+    />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Pré-conexão com tiles do mapa (Android já possui Roboto nativa em /system/fonts, zero bloqueio de fonte) -->
+    <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
+    <link rel="dns-prefetch" href="https://server.arcgisonline.com" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+[package]
+name = "ccb-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Módulo WebAssembly (Rust) ultra-leve para avaliação de cultos, distâncias e busca sem acento no navegador e Android WebView"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ccb-core = { path = "../ccb-core" }

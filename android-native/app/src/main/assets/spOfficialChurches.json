@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sample-sp-bras",
+    "name": "Brás (Central)",
+    "neighborhood": "Brás",
+    "city": "São Paulo",
+    "state": "SP",
+    "address": "Rua Visconde de Parnaíba, 1616 — Brás, São Paulo - SP",
+    "lat": -23.5458,
+    "lng": -46.6152,
+    "administration": "Exemplo público · SP",
+    "source": "relatorio_curado",
+    "schedulesConfirmed": true,
+    "updatedAt": "2026-01-01",
+    "schedules": [
+      {
+        "id": "sample-sp-bras-s1",
+        "type": "culto_oficial",
+        "days": [0, 2, 4, 6],
+        "startTime": "19:30",
+        "durationMinutes": 75
+      },
+      {
+        "id": "sample-sp-bras-s2",
+        "type": "rjm",
+        "days": [0],
+        "startTime": "10:00",
+        "durationMinutes": 60
+      }
+    ]
+  },
+  {
+    "id": "sample-sp-ipiranga",
+    "name": "Ipiranga",
+    "neighborhood": "Ipiranga",
+    "city": "São Paulo",
+    "state": "SP",
+    "address": "Rua Silva Bueno — Ipiranga, São Paulo - SP",
+    "lat": -23.5912,
+    "lng": -46.6063,
+    "administration": "Exemplo público · SP",
+    "source": "relatorio_curado",
+    "schedulesConfirmed": true,
+    "updatedAt": "2026-01-01",
+    "schedules": [
+      {
+        "id": "sample-sp-ipiranga-s1",
+        "type": "culto_oficial",
+        "days": [0, 3, 5],
+        "startTime": "19:30",
+        "durationMinutes": 75
+      },
+      {
+        "id": "sample-sp-ipiranga-s2",
+        "type": "rjm",
+        "days": [0],
+        "startTime": "10:00",
+        "durationMinutes": 60
+      }
+    ]
+  }
+]

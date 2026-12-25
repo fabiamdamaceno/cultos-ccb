@@ -1,0 +1,13 @@
+[package]
+name = "ccb-android"
+version = "0.1.0"
+edition = "2021"
+description = "Biblioteca nativa ARM (libccb_core.so) via JNI expondo ccb-core para o app Android nativo em Kotlin"
+
+[lib]
+name = "ccb_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+ccb-core = { path = "../ccb-core" }
+jni = "0.21"

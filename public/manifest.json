@@ -1,0 +1,24 @@
+{
+  "name": "Cultos CCB · Mapa de Cultos",
+  "short_name": "Cultos CCB",
+  "description": "Localize Casas de Oração da Congregação Cristã no Brasil no mapa com dias e horários de culto.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#033D60",
+  "theme_color": "#D4D9E2",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

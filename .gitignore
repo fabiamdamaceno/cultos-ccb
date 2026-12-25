@@ -1,0 +1,59 @@
+# Dependências e builds web
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Cloudflare Wrangler (cache, estado local e database_id produtivo — use wrangler.toml.example)
+.wrangler/
+wrangler.toml
+
+# Rust (builds pesados ~240 MB e config local de NDK — use rust/.cargo/config.toml.example)
+rust/target/
+rust/.cargo/config.toml
+**/*.rs.bk
+
+# Android Nativo (Gradle, Kotlin cache, APKs e keystores ~230 MB)
+android-native/.gradle/
+android-native/.kotlin/
+android-native/.idea/
+android-native/build/
+android-native/app/build/
+android-native/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Python e scripts de uso exclusivamente local
+**/__pycache__/
+*.py[cod]
+.venv/
+local-scripts/
+
+# Datasets locais, caches de geocodificação e lotes SQL gerados localmente
+server/data/brasil_raw/
+server/data/swarm_logs/
+server/data/relatorio_raw_*.json
+server/data/churches.json
+server/data/d1_uploaded_hashes.json
+server/data/geocode_cache.json
+server/data/official_ccb_coords.json
+server/data/ibge_municipios.json
+server/data/sp_relatorio_raw.json
+src/modules/church-map/data/spOfficialChurches.json
+cloudflare/seed.sql
+cloudflare/seed_batches/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

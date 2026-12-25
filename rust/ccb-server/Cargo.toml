@@ -1,0 +1,12 @@
+[package]
+name = "ccb-server"
+version = "0.1.0"
+edition = "2021"
+description = "Servidor nativo em Rust (PC / Raspberry Pi) para o CCB Mapa Cultos — baixo consumo de RAM e binário único"
+
+[dependencies]
+ccb-core = { path = "../ccb-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+ureq = { version = "2", features = ["json"] }

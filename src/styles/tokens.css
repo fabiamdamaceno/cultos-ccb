@@ -1,0 +1,167 @@
+/* CCB Mapa Cultos v2 — Design Tokens extraídos 1:1 do CCB Relatório Digital oficial */
+:root {
+  --ccb-navy: #033D60;
+  --ccb-navy-dark: #022A44;
+  --ccb-chrome: #D4D9E2;      /* Barra topo, rodapé e botões secundários oficiais */
+  --ccb-tile-bg: #F4F5F8;     /* Blocos internos oficiais */
+  --ccb-card: #FFFFFF;
+  --ccb-canvas: #F6F7F9;
+  --ccb-border: #CBD3DE;
+
+  --ccb-text-primary: #1A1D20;
+  --ccb-text-secondary: #333E48;
+  --ccb-text-muted: #4F5B66;
+  --ccb-text-inverse: #FFFFFF;
+
+  /* Apenas 3 sinais visuais claros + ponto discreto */
+  --ccb-cue-live: #0A6850;
+  --ccb-cue-live-soft: #E3F5EF;
+  --ccb-cue-soon: #B45309;
+  --ccb-cue-soon-soft: #FEF3E2;
+  --ccb-cue-today-soft: #E6EFF5;
+  --ccb-cue-quiet: #8E9AA8;
+
+  /* Compatibilidade com tokens semânticos legados do módulo */
+  --ccb-brand-primary: var(--ccb-navy);
+  --ccb-brand-primary-dark: var(--ccb-navy-dark);
+  --ccb-brand-primary-soft: var(--ccb-cue-today-soft);
+  --ccb-brand-primary-subtle: var(--ccb-tile-bg);
+  --ccb-bg-canvas: var(--ccb-canvas);
+  --ccb-bg-surface: var(--ccb-card);
+  --ccb-bg-subtle: var(--ccb-tile-bg);
+  --ccb-border-default: var(--ccb-border);
+  --ccb-border-strong: #B5C0CE;
+  --ccb-urgency-live: var(--ccb-cue-live);
+  --ccb-urgency-live-soft: var(--ccb-cue-live-soft);
+  --ccb-urgency-soon: var(--ccb-cue-soon);
+  --ccb-urgency-soon-soft: var(--ccb-cue-soon-soft);
+  --ccb-urgency-today: var(--ccb-navy);
+  --ccb-urgency-tomorrow: #3E6787;
+  --ccb-urgency-tomorrow-soft: #EAF1F6;
+  --ccb-urgency-later: var(--ccb-cue-quiet);
+
+  --ccb-radius-sm: 8px;
+  --ccb-radius-md: 10px;
+  --ccb-radius-lg: 14px;
+  --ccb-radius-xl: 20px;
+  --ccb-radius-full: 999px;
+
+  --ccb-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.11);
+  --ccb-shadow-sheet: 0 -4px 18px rgba(3, 61, 96, 0.16);
+  --ccb-shadow-pin: 0 3px 6px rgba(0, 0, 0, 0.24);
+
+  --ccb-font-scale: 1;
+}
+
+html {
+  font-size: calc(100% * var(--ccb-font-scale));
+}
+
+html[data-text-scale='normal'] {
+  --ccb-font-scale: 1;
+}
+
+html[data-text-scale='maior'] {
+  --ccb-font-scale: 1.16;
+}
+
+html[data-text-scale='grande'] {
+  --ccb-font-scale: 1.32;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--ccb-canvas);
+  color: var(--ccb-text-primary);
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+input,
+select,
+textarea,
+a {
+  font-family: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2.5px solid var(--ccb-navy);
+  outline-offset: 2px;
+}
+
+.ccb-search-box:focus-within {
+  outline: 2.5px solid var(--ccb-navy);
+  outline-offset: 1px;
+}
+
+.ccb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Camada única de pinos em Canvas HiDPI (camada dedicada na GPU) */
+.ccb-sprite-canvas {
+  will-change: transform;
+}
+
+/* Pula layout/pintura de linhas fora da tela na Lista de Hoje */
+.ccb-list-row {
+  content-visibility: auto;
+  contain-intrinsic-size: 68px;
+}
+
+.ccb-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.ccb-scroll::-webkit-scrollbar-thumb {
+  background: var(--ccb-border-strong);
+  border-radius: 999px;
+}
+.ccb-scroll-none::-webkit-scrollbar {
+  display: none;
+}
+.ccb-scroll-none {
+  scrollbar-width: none;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: 'Roboto', sans-serif !important;
+  background: #F4F1DE !important;
+}
+.leaflet-div-icon {
+  background: transparent !important;
+  border: none !important;
+}
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #4F5B66 !important;
+}

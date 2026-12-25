@@ -1,0 +1,11 @@
+# Copie este arquivo para `rust/.cargo/config.toml` apenas se for compilar
+# a biblioteca JNI Android (`npm run build:rust-android`) substituindo `<ANDROID_NDK>`
+# pelo caminho do NDK na sua máquina.
+
+[target.aarch64-linux-android]
+linker = "<ANDROID_NDK>/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+ar = "<ANDROID_NDK>/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+
+[target.armv7-linux-androideabi]
+linker = "<ANDROID_NDK>/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi24-clang"
+ar = "<ANDROID_NDK>/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
