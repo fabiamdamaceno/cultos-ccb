@@ -8,8 +8,8 @@ descricao: Mapa web responsivo (PWA), módulo React desacoplado e protótipo And
 problema: Localizar rapidamente uma Casa de Oração próxima com culto em andamento ou no dia desejado é difícil para pessoas de 25 a 80 anos e em celulares simples quando a consulta exige múltiplos menus ou carrega muitos marcadores pesados.
 objetivo: Oferecer consulta visual imediata em mapa tela cheia, acessível e ultraleve, cobrindo o Brasil inteiro com foco em simplicidade, privacidade estrita e custo operacional zero no plano gratuito da Cloudflare.
 publico: Membros e visitantes da Congregação Cristã no Brasil (25 a 80 anos, inclusive baixa familiaridade digital e aparelhos de entrada) e equipe técnica interessada em reutilizar o módulo de mapa.
-status: MVP funcional
-atualizado_em: '2026-12-25T19:23:30-03:00'
+status: Concluído
+atualizado_em: '2026-12-26T13:03:30-03:00'
 tecnologias:
 - React 18
 - TypeScript
@@ -24,7 +24,7 @@ tecnologias:
 - MapLibre Native Android
 - Rust JNI
 progresso:
-  percentual: 99
+  percentual: 100
   confianca: alta
   escopo: 'MVP web responsivo (PWA) + módulo <ChurchMapModule /> + API espacial Cloudflare Workers/D1 + motor Rust/WASM publicados, auditados e testados em navegador real.'
   marcos:
@@ -38,8 +38,8 @@ progresso:
     evidencia: rust/ccb-core compilado para ccb_core.wasm (20,86 kB gzip) com cargo test 5/5 (incluindo recorrências quinzenais por bitmask) e ChurchSpriteLayer.ts em canvas único 60fps com propostas A1 e B1+B3.
   - nome: Backend espacial Cloudflare Workers + D1 e cache 3 camadas
     peso: 20
-    atingimento: 95
-    evidencia: worker/index.ts e functions/api/ publicados em https://mapa.cultosccb.workers.dev com tiles 0,5° x 0,5°, Edge Cache 24h e 21.953 comuns ativas; lote final de 68 comuns e recorrências quinzenais aguarda reset diário da cota gratuita de escrita do D1.
+    atingimento: 100
+    evidencia: worker/index.ts e functions/api/ publicados em https://mapa.cultosccb.workers.dev com tiles 0,5° x 0,5°, Edge Cache 24h e 22.021 comuns ativas nos 27 estados (21.886 horários confirmados e 546 recorrências quinzenais/mensais validadas em /api/health e /api/churches/clusters).
   - nome: Qualidade, segurança OWASP e ensaio com personas
     peso: 15
     atingimento: 100
@@ -52,9 +52,9 @@ esforco:
   horas_investidas: null
   origem_investidas: Desconhecida. Não há apontamento explícito de horas pelo responsável.
   confianca_investidas: indeterminada
-  horas_restantes_min: 1
-  horas_restantes_max: 2
-  origem_restantes: Carga final dos 7 lotes SQL no D1 após o reset diário da cota gratuita de escrita (21h BRT) e re-geocodificação opcional de 37 endereços em São Paulo.
+  horas_restantes_min: 0
+  horas_restantes_max: 0
+  origem_restantes: Recorte MVP concluído e publicado em produção com 22.021 comuns ativas nos 27 estados; sem pendências bloqueantes.
   confianca_restantes: alta
   complexidade: alta
 valor:
@@ -86,23 +86,16 @@ prontidao:
     condicao: Web PWA, API Cloudflare Workers/D1, motor Rust/WASM, segurança OWASP e ensaios de usabilidade completos e publicados.
   uso_real:
     nivel: pronto
-    condicao: Em produção com 21.953 comuns ativas; executar a carga complementar de 68 comuns e recorrências quinzenais após o reset diário de escrita do D1 (21h BRT).
+    condicao: Em produção com 22.021 comuns ativas nos 27 estados (version 1798254800000), 21.886 horários confirmados e cache espacial em 3 camadas.
 pendencias:
 - prioridade: 1
-  categoria: dados e implantação
+  categoria: evolução pós-mvp
   objetivos:
   - uso_real
   horas_min: 0.5
   horas_max: 1
-  acao: Executar a carga complementar no Cloudflare D1 após o reset diário de cota (21h BRT) para atingir 22.021 comuns com recorrências quinzenais e validar /api/health.
-- prioridade: 2
-  categoria: qualidade de dados
-  objetivos:
-  - uso_real
-  horas_min: 0.5
-  horas_max: 1
-  acao: Re-geocodificar 37 comuns da capital paulista atualmente agrupadas no centróide da Praça da Sé caso o site continue em operação contínua.
-proximo_passo: Executar a carga final complementar no Cloudflare D1 após 21h BRT e conferir /api/health com 22.021 comuns ativas.
+  acao: Se o site continuar em manutenção contínua, re-geocodificar 37 comuns da capital paulista atualmente posicionadas por aproximação central.
+proximo_passo: Projeto concluído e publicado em https://mapa.cultosccb.workers.dev e https://github.com/fabiamdamaceno/cultos-ccb; acompanhar eventual retorno da equipe de TI oficial.
 consolidacao: ''
 relacoes: []
 referencias:
@@ -174,21 +167,21 @@ Confirmado no código e detalhado em `docs/ARQUITETURA.md` (diagramas em `docs/d
 
 ## Demonstração e POC
 
-Aplicação pública ativa em `https://mapa.cultosccb.workers.dev` (Cloudflare Workers + D1) com 21.953 comuns acessíveis no navegador em celular e desktop, além de código-fonte aberto em `https://github.com/fabiamdamaceno/cultos-ccb`. Para reproduzir localmente sem dados externos, executar `cloudflare/schema.sql` e `cloudflare/seed.example.sql` no Wrangler D1 local seguido de `npm run build && npx wrangler dev`.
+Aplicação pública ativa em `https://mapa.cultosccb.workers.dev` (Cloudflare Workers + D1) com 22.021 comuns nos 27 estados acessíveis no navegador em celular e desktop, além de código-fonte aberto em `https://github.com/fabiamdamaceno/cultos-ccb`. Para reproduzir localmente sem dados externos, executar `cloudflare/schema.sql` e `cloudflare/seed.example.sql` no Wrangler D1 local seguido de `npm run build && npx wrangler dev`.
 
 ## Evolução após o MVP
 
-- Concluir o upload complementar de 68 comuns e recorrências quinzenais após o reset diário da cota gratuita de escrita do Cloudflare D1.
-- Re-geocodificar 37 endereços da capital paulista atualmente agrupados no centróide da Praça da Sé.
+- Re-geocodificar 37 endereços da capital paulista atualmente agrupados no centróide da Praça da Sé caso haja manutenção contínua futura.
 - Eventual diálogo ou aproveitamento de ideias de UX/acessibilidade junto à equipe oficial de TI da CCB (proposta enviada em 25/12/2026 após a atualização 7.12.25 do aplicativo oficial).
 
 ## Evidências, limites e bloqueios
 
-- **Confirmado em 25/12/2026 (`docs/VALIDACAO.md`):** `npm run build` (`tsc -b && vite build`) limpo (`32,54 kB` gzip + `20,86 kB` WASM); `cargo test -p ccb-core` 5/5 passando; `GET https://mapa.cultosccb.workers.dev/api/health` retornando HTTP 200 (`ok: true`, `storedChurches: 21953`); 4 cenários de persona revalidados em Chromium headless via CDP com 0 erros de console/página e 0 sobreposições.
-- **Limites conhecidos:** a carga complementar final de 68 comuns + recorrências quinzenais no D1 remoto aguarda o reset diário de cota gratuita da Cloudflare (21h BRT); o projeto Android nativo em `android-native/` mantém apenas dataset público reduzido de exemplo no repositório aberto.
+- **Confirmado em 25–26/12/2026 (`docs/VALIDACAO.md`):** `npm run build` (`tsc -b && vite build`) limpo (`32,54 kB` gzip + `20,86 kB` WASM); `cargo test -p ccb-core` 5/5 passando; 7 lotes finais enviados ao Cloudflare D1; `GET https://mapa.cultosccb.workers.dev/api/health` e `GET /api/churches/clusters?level=state` retornando HTTP 200 (`ok: true`, `storedChurches: 22021`, `version: "1798254800000"`, 27 estados, 21.886 horários confirmados e 546 regras de recorrência quinzenal/mensal); 4 cenários de persona revalidados em Chromium headless via CDP com 0 erros de console/página e 0 sobreposições.
+- **Limites conhecidos:** o projeto Android nativo em `android-native/` mantém apenas dataset público reduzido de exemplo no repositório aberto; 37 comuns na capital paulista seguem com posição aproximada no centróide central.
 - **Desconhecido:** horas investidas (sem apontamento explícito do responsável).
 
 ## Histórico relevante
 
+- **2026-12-26:** Carga complementar final de 7 lotes SQL no Cloudflare D1 concluída e validada ao vivo (`22.021` comuns nos 27 estados, `99,39%` de horários confirmados e `546` regras de recorrência); estágio atualizado para `Concluído` (`100%`).
+- `0d1ae35` · 2026-12-25 · Documentação no padrão Project Atlas (`AI_INDEX.md`, `AGENTS.md`, diagramas em `docs/diagramas/`, `docs/VALIDACAO.md` e capturas ao vivo em `docs/evidencias/`).
 - `916bec8` · 2026-12-25 · Versão pública limpa do Cultos CCB (web PWA, Cloudflare D1, Rust/WASM e Android nativo), sem scripts de coleta nem dados pessoais, publicada em `https://github.com/fabiamdamaceno/cultos-ccb`.
-- **2026-12-25:** Revisão geral (segurança OWASP, performance/SRE, UX/WCAG e ensaio real com 4 personas em Chromium), deploy de produção na Cloudflare (`https://mapa.cultosccb.workers.dev`), envio de resumo de insights à equipe de TI oficial e criação do índice vivo `AI_INDEX.md` com diagramas e capturas ao vivo.

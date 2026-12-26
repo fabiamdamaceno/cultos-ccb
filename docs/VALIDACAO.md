@@ -32,5 +32,5 @@ A versão compilada (`dist/`) foi exercitada em Chromium headless via Chrome Dev
 ## 4. Publicação em Produção
 
 - **URL ativa:** https://mapa.cultosccb.workers.dev (Cloudflare Worker + Static Assets + D1).
-- **Verificação ao vivo (`GET /api/health`):** HTTP `200`, `ok: true`, `engine: "cloudflare-d1"`, servindo a base nacional de Casas de Oração com latência de borda.
-- **Limitações conhecidas:** carga final complementar de 68 comuns e recorrências quinzenais aguarda o reset diário da cota gratuita de escrita do Cloudflare D1; a versão Android nativa (`android-native/`) traz dataset reduzido de exemplo no repositório público.
+- **Verificação ao vivo (`GET /api/health` e `GET /api/churches/clusters?level=state` em 26/12/2026):** HTTP `200`, `ok: true`, `engine: "cloudflare-d1"`, `storedChurches: 22021` (`version: "1798254800000"`) cobrindo os **27 estados + DF**, com `21.886` comuns (`99,39%`) de horários confirmados e `546` com regras de recorrência quinzenal/mensal.
+- **Observações de escopo:** a versão Android nativa (`android-native/`) mantém dataset reduzido de exemplo no repositório público; 37 endereços da capital paulista permanecem mapeados por aproximação central e podem ser refinados caso haja manutenção contínua futura.
